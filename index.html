@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>HyperFrames Video</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { background: #0f172a; overflow: hidden; font-family: system-ui, sans-serif; }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #f8fafc;
+      }
+      h1 { font-size: 96px; font-weight: 800; letter-spacing: -0.02em; }
+      p { font-size: 36px; color: #94a3b8; margin-top: 20px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <div id="intro" class="clip" data-start="0" data-duration="5" data-track-index="0">
+        <h1 id="title">Hello from HyperFrames</h1>
+        <p id="subtitle">Rendered free on GitHub Actions</p>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const timeline = gsap.timeline({ paused: true });
+
+      timeline
+        .fromTo("#title", { y: 48, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.2)
+        .fromTo("#subtitle", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.5)
+        .to("#intro", { opacity: 0, duration: 0.5, ease: "power2.in" }, 4.4);
+
+      window.__timelines.main = timeline;
+    </script>
+  </body>
+</html>
